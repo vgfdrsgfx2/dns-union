@@ -1,5 +1,4 @@
 # dns-union.yml -- GitHub Actions 定时多视角 DNS 解析
-# 放到你的仓库 .github/workflows/ 目录即生效
 # 触发: 每天北京时间 8:00(UTC 0:00) 自动跑 / 可手动触发(workflow_dispatch)
 # 产出: dns_union_result.txt / dns_union_result.json 自动提交回仓库
 #       本地用 jsdelivr(锁定 commit) 或 gh-proxy 拉取结果文件
@@ -21,6 +20,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
         with:
+          ref: main           # 按分支拉取, 绕开SHA-256仓库按哈希抓取的限制
           fetch-depth: 1
           persist-credentials: true
 
@@ -31,7 +31,6 @@ jobs:
             dl-z01a-0027.mypikpak.com
             dl-z01a-0050.mypikpak.com
             dl-z01a-0064.mypikpak.com
-          TIMEZONE: Asia/Shanghai
         run: python3 dns_union_resolver.py
 
       - name: Commit results
@@ -43,5 +42,5 @@ jobs:
             echo "无变化, 跳过提交"
           else
             git commit -m "dns union update $(date -u +'%Y-%m-%d %H:%M UTC') [skip ci]"
-            git push origin HEAD:"${GITHUB_REF_NAME}"
+            git push origin HEAD:main
           fi
