@@ -1,32 +1,32 @@
 # dns-union.yml -- GitHub Actions 定时多视角 DNS 解析
+# 本版不用 actions/checkout, 兼容 SHA-256 仓库
 # 触发: 每天北京时间 8:00(UTC 0:00) 自动跑 / 可手动触发(workflow_dispatch)
-# 产出: dns_union_result.txt / dns_union_result.json 自动提交回仓库
-#       本地用 jsdelivr(锁定 commit) 或 gh-proxy 拉取结果文件
 
 name: dns-union
 
 on:
-  workflow_dispatch: {}      # 允许手动触发
+  workflow_dispatch: {}
   schedule:
-    - cron: '0 0 * * *'      # 每天 UTC 00:00 = 北京时间 08:00
+    - cron: '0 0 * * *'
 
 permissions:
-  contents: write            # 允许提交结果文件
+  contents: write
 
 jobs:
   resolve:
     runs-on: ubuntu-latest   # Azure 海外出口, 天然海外视角
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-        with:
-          ref: main           # 按分支拉取, 绕开SHA-256仓库按哈希抓取的限制
-          fetch-depth: 1
-          persist-credentials: true
+      - name: Clone repo (原生git, 兼容SHA-256仓库)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
 
       - name: Run DNS union resolver
         env:
-          # 要解析的域名清单, 空格或逗号分隔, 按需增删
+          # 要解析的域名清单, 空格分隔, 按需增删
           DOMAINS: >-
             dl-z01a-0027.mypikpak.com
             dl-z01a-0050.mypikpak.com
@@ -35,8 +35,6 @@ jobs:
 
       - name: Commit results
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add dns_union_result.txt dns_union_result.json
           if git diff --cached --quiet; then
             echo "无变化, 跳过提交"
