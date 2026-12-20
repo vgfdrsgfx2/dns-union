@@ -1,0 +1,22 @@
+================================================================
+DNS 多视角解析聚合 (GitHub Actions 海外出口)
+时间: 2026-12-20 08:27:06 UTC | runner 出口: 20.64.67.1
+================================================================
+域名: dl-z01a-0027.mypikpak.com
+  IP 并集: 3 个
+    101.47.14.232    <- runner本地, GoogleDoH, CloudflareDoH, DNSsbDoH, AdGuardDoH, AliDoH
+    101.47.14.234    <- runner本地, GoogleDoH, CloudflareDoH, DNSsbDoH, AdGuardDoH, AliDoH
+    101.47.14.236    <- runner本地, GoogleDoH, CloudflareDoH, DNSsbDoH, AdGuardDoH, AliDoH
+
+域名: dl-z01a-0050.mypikpak.com
+  IP 并集: 3 个
+    101.47.13.118    <- runner本地, GoogleDoH, CloudflareDoH, DNSsbDoH, AdGuardDoH, AliDoH
+    101.47.13.12     <- runner本地, GoogleDoH, CloudflareDoH, DNSsbDoH, AdGuardDoH, AliDoH
+    101.47.15.28     <- runner本地, GoogleDoH, CloudflareDoH, DNSsbDoH, AdGuardDoH, AliDoH
+
+域名: dl-z01a-0064.mypikpak.com
+  IP 并集: 3 个
+    101.47.172.221   <- runner本地, GoogleDoH, CloudflareDoH, DNSsbDoH, AdGuardDoH, AliDoH
+    101.47.172.254   <- runner本地, GoogleDoH, CloudflareDoH, DNSsbDoH, AdGuardDoH, AliDoH
+    101.47.172.98    <- runner本地, GoogleDoH, CloudflareDoH, DNSsbDoH, AdGuardDoH, AliDoH
+

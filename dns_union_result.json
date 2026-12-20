@@ -1,0 +1,104 @@
+{
+  "time": "2026-12-20 08:27:06 UTC",
+  "result": {
+    "dl-z01a-0027.mypikpak.com": {
+      "ips": [
+        "101.47.14.232",
+        "101.47.14.234",
+        "101.47.14.236"
+      ],
+      "sources": {
+        "101.47.14.232": [
+          "runner本地",
+          "GoogleDoH",
+          "CloudflareDoH",
+          "DNSsbDoH",
+          "AdGuardDoH",
+          "AliDoH"
+        ],
+        "101.47.14.234": [
+          "runner本地",
+          "GoogleDoH",
+          "CloudflareDoH",
+          "DNSsbDoH",
+          "AdGuardDoH",
+          "AliDoH"
+        ],
+        "101.47.14.236": [
+          "runner本地",
+          "GoogleDoH",
+          "CloudflareDoH",
+          "DNSsbDoH",
+          "AdGuardDoH",
+          "AliDoH"
+        ]
+      }
+    },
+    "dl-z01a-0050.mypikpak.com": {
+      "ips": [
+        "101.47.13.118",
+        "101.47.13.12",
+        "101.47.15.28"
+      ],
+      "sources": {
+        "101.47.13.118": [
+          "runner本地",
+          "GoogleDoH",
+          "CloudflareDoH",
+          "DNSsbDoH",
+          "AdGuardDoH",
+          "AliDoH"
+        ],
+        "101.47.13.12": [
+          "runner本地",
+          "GoogleDoH",
+          "CloudflareDoH",
+          "DNSsbDoH",
+          "AdGuardDoH",
+          "AliDoH"
+        ],
+        "101.47.15.28": [
+          "runner本地",
+          "GoogleDoH",
+          "CloudflareDoH",
+          "DNSsbDoH",
+          "AdGuardDoH",
+          "AliDoH"
+        ]
+      }
+    },
+    "dl-z01a-0064.mypikpak.com": {
+      "ips": [
+        "101.47.172.221",
+        "101.47.172.254",
+        "101.47.172.98"
+      ],
+      "sources": {
+        "101.47.172.221": [
+          "runner本地",
+          "GoogleDoH",
+          "CloudflareDoH",
+          "DNSsbDoH",
+          "AdGuardDoH",
+          "AliDoH"
+        ],
+        "101.47.172.254": [
+          "runner本地",
+          "GoogleDoH",
+          "CloudflareDoH",
+          "DNSsbDoH",
+          "AdGuardDoH",
+          "AliDoH"
+        ],
+        "101.47.172.98": [
+          "runner本地",
+          "GoogleDoH",
+          "CloudflareDoH",
+          "DNSsbDoH",
+          "AdGuardDoH",
+          "AliDoH"
+        ]
+      }
+    }
+  }
+}
