@@ -1,0 +1,41 @@
+# dns-union.yml -- GitHub Actions 定时多视角 DNS 解析
+# 放到你的仓库 .github/workflows/ 目录即生效
+# 触发: 每天北京时间 8:00(UTC 0:00) 自动跑 / 可手动触发(workflow_dispatch)
+# 产出: dns_union_result.txt / dns_union_result.json 自动提交回仓库
+#       本地用 jsdelivr(锁定 commit) 或 gh-proxy 拉取结果文件
+
+name: dns-union
+
+on:
+  workflow_dispatch: {}      # 允许手动触发
+  schedule:
+    - cron: '0 0 * * *'      # 每天 UTC 00:00 = 北京时间 08:00
+
+permissions:
+  contents: write            # 允许提交结果文件
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest   # Azure 海外出口, 天然海外视角
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run DNS union resolver
+        env:
+          # 要解析的域名清单, 空格或逗号分隔, 按需增删
+          DOMAINS: >-
+            dl-z01a-0027.mypikpak.com
+            dl-z01a-0050.mypikpak.com
+            dl-z01a-0064.mypikpak.com
+          TIMEZONE: Asia/Shanghai
+        run: python3 dns_union_resolver.py
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dns_union_result.txt dns_union_result.json
+          git diff --cached --quiet && echo "无变化, 跳过提交" && exit 0
+          git commit -m "dns union update $(date -u +'%Y-%m-%d %H:%M UTC') [skip ci]"
+          git push
